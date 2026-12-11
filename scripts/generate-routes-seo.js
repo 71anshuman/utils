@@ -9,9 +9,7 @@
  *      <title>, meta description/keywords, Open Graph, Twitter and canonical tags.
  *   3. Regenerates build/sitemap.xml from the same route list.
  *
- * The client (src/index.js) hydrates the pre-rendered markup instead of
- * re-rendering, so the initial app state must be deterministic — see the
- * note in src/App.js.
+ * The client (src/index.jsx) replaces this markup with a fresh render.
  *
  * Usage: runs automatically via the "postbuild" npm script.
  *        Set PRERENDER=0 to skip the browser step (metadata only).
