@@ -84,7 +84,6 @@ export default function Sidebar({ sidebar, favorites, toggleFavorite }) {
                                     <NavLink 
                                         to={tool.path} 
                                         onClick={handleLinkClick} 
-                                        activeClassName="active" 
                                         className="navlink w-100 pr-5"
                                     >
                                         <span>{tool.icon} <span className="ml-2">{tool.name}</span></span>
@@ -128,7 +127,6 @@ export default function Sidebar({ sidebar, favorites, toggleFavorite }) {
                                             <NavLink 
                                                 to={tool.path} 
                                                 onClick={handleLinkClick} 
-                                                activeClassName="active" 
                                                 className="navlink w-100 pr-5"
                                             >
                                                 <span>{tool.icon} <span className="ml-2">{tool.name}</span></span>

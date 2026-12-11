@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Finance } from 'financejs';
 import Breakup from './Breakup';
 import InvestedVsGainChart from './InvestedVsGainChart';
 import { numberFormat } from '../../helpers/helpers';
 
-const finance = new Finance();
 
 export default function SipCalculator({ theme }) {
     useEffect(() => {
@@ -43,7 +41,7 @@ export default function SipCalculator({ theme }) {
             month = mon === 0 ? 12 : mon;
             const totalAmountThisMonth = investmentAmount + amt;
             balanceAtEndOfMonth = totalAmountThisMonth * (1 + (rate / 100) / 12);
-            const thisMonthInterest = Math.round(finance.CI(rate / 12, 1, totalAmountThisMonth, 1) - totalAmountThisMonth);
+            const thisMonthInterest = Math.round(totalAmountThisMonth * (1 + rate / 12 / 100) - totalAmountThisMonth);
             interest += thisMonthInterest;
 
             transactions.push({

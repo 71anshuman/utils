@@ -52,7 +52,7 @@
 - **Frontend**: React 17, Bootstrap 4.6, JavaScript ES6+
 - **Libraries**: crypto-js, react-qr-code, react-copy-to-clipboard
 - **Hosting**: GitHub Pages with custom domain
-- **Build**: Create React App with optimizations
+- **Build**: Vite (React 18, React Router 7)
 
 ## 📱 **Quick Access Links**
 

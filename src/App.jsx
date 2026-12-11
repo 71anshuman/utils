@@ -1,6 +1,6 @@
 import {useState, useEffect} from 'react'
 import Header from './components/header/Header';
-import {Switch, Route} from 'react-router-dom';
+import {Routes, Route} from 'react-router-dom';
 import SipCalculator from './components/sip-calculator'
 import MultiLineToSingleLine from './components/multi-line-to-single-line';
 import SalaryHikePerCalculator from './components/salary-hike-percentage-calculator';
@@ -42,7 +42,7 @@ function App() {
   // NOTE: Initial state is deliberately deterministic (sidebar open, light theme)
   // so it matches the pre-rendered HTML produced at build time (see
   // scripts/generate-routes-seo.js). The user's saved preferences are applied
-  // in an effect right after hydration. The inline script in public/index.html
+  // in an effect right after hydration. The inline script in index.html
   // already sets `data-theme` on <html> before first paint, so there is no
   // visible flash of the wrong theme.
   const [showSidebar, setShowSidebar] = useState(true);
@@ -113,98 +113,38 @@ function App() {
         />
       }
       <div className={`main-content ${showSidebar ? 'sidebar-open' : 'sidebar-closed'} py-4`}>
-          <Switch>
-            <Route exact path="/">
-              <Dashboard favorites={favorites} toggleFavorite={toggleFavorite} />
-            </Route>
-            <Route path="/sip-calculator">
-              <SipCalculator theme={theme} />
-            </Route>
-            <Route path="/multi-line-to-single-line">
-              <MultiLineToSingleLine />
-            </Route>
-            <Route path="/salary-hike-calculator">
-              <SalaryHikePerCalculator />
-            </Route>
-            <Route path="/password-generator">
-              <PasswordGenerator />
-            </Route>
-            <Route path="/word-counter">
-              <WordCounter />
-            </Route>
-            <Route path="/json-formatter">
-              <JsonFormatter />
-            </Route>
-            <Route path="/base-64-converter">
-              <Base64Converter />
-            </Route>
-            <Route path="/emi-calculator">
-              <EMICalculator theme={theme} />
-            </Route>
-            <Route path="/qr-code-generator">
-              <QrCodeGenerator />
-            </Route>
-            <Route path="/color-picker">
-              <ColorPicker />
-            </Route>
-            <Route path="/text-case-converter">
-              <TextCaseConverter />
-            </Route>
-            <Route path="/url-encoder">
-              <UrlEncoder />
-            </Route>
-            <Route path="/hash-generator">
-              <HashGenerator />
-            </Route>
-            <Route path="/timestamp-converter">
-              <TimestampConverter />
-            </Route>
-            <Route path="/lorem-generator">
-              <LoremGenerator />
-            </Route>
-            <Route path="/regex-tester">
-              <RegexTester />
-            </Route>
-            <Route path="/ascii-art-generator">
-              <AsciiArtGenerator />
-            </Route>
-            <Route path="/css-minifier">
-              <CssMinifier />
-            </Route>
-            <Route path="/csv-to-json-converter">
-              <CsvToJsonConverter />
-            </Route>
-            <Route path="/guid-generator">
-              <GuidGenerator />
-            </Route>
-            <Route path="/html-entity-encoder">
-              <HtmlEntityEncoder />
-            </Route>
-            <Route path="/image-compressor">
-              <ImageCompressor />
-            </Route>
-            <Route path="/ip-lookup">
-              <IpLookup />
-            </Route>
-            <Route path="/js-minifier">
-              <JsMinifier />
-            </Route>
-            <Route path="/markdown-converter">
-              <MarkdownConverter />
-            </Route>
-            <Route path="/unit-converter">
-              <UnitConverter />
-            </Route>
-            <Route path="/diff-viewer">
-              <DiffViewer />
-            </Route>
-            <Route path="/jwt-decoder">
-              <JwtDecoder />
-            </Route>
-            <Route path="/json-diff">
-              <JsonDiff />
-            </Route>
-          </Switch>
+          <Routes>
+            <Route path="/" element={<Dashboard favorites={favorites} toggleFavorite={toggleFavorite} />} />
+            <Route path="/sip-calculator" element={<SipCalculator theme={theme} />} />
+            <Route path="/multi-line-to-single-line" element={<MultiLineToSingleLine />} />
+            <Route path="/salary-hike-calculator" element={<SalaryHikePerCalculator />} />
+            <Route path="/password-generator" element={<PasswordGenerator />} />
+            <Route path="/word-counter" element={<WordCounter />} />
+            <Route path="/json-formatter" element={<JsonFormatter />} />
+            <Route path="/base-64-converter" element={<Base64Converter />} />
+            <Route path="/emi-calculator" element={<EMICalculator theme={theme} />} />
+            <Route path="/qr-code-generator" element={<QrCodeGenerator />} />
+            <Route path="/color-picker" element={<ColorPicker />} />
+            <Route path="/text-case-converter" element={<TextCaseConverter />} />
+            <Route path="/url-encoder" element={<UrlEncoder />} />
+            <Route path="/hash-generator" element={<HashGenerator />} />
+            <Route path="/timestamp-converter" element={<TimestampConverter />} />
+            <Route path="/lorem-generator" element={<LoremGenerator />} />
+            <Route path="/regex-tester" element={<RegexTester />} />
+            <Route path="/ascii-art-generator" element={<AsciiArtGenerator />} />
+            <Route path="/css-minifier" element={<CssMinifier />} />
+            <Route path="/csv-to-json-converter" element={<CsvToJsonConverter />} />
+            <Route path="/guid-generator" element={<GuidGenerator />} />
+            <Route path="/html-entity-encoder" element={<HtmlEntityEncoder />} />
+            <Route path="/image-compressor" element={<ImageCompressor />} />
+            <Route path="/ip-lookup" element={<IpLookup />} />
+            <Route path="/js-minifier" element={<JsMinifier />} />
+            <Route path="/markdown-converter" element={<MarkdownConverter />} />
+            <Route path="/unit-converter" element={<UnitConverter />} />
+            <Route path="/diff-viewer" element={<DiffViewer />} />
+            <Route path="/jwt-decoder" element={<JwtDecoder />} />
+            <Route path="/json-diff" element={<JsonDiff />} />
+          </Routes>
           <ToolInfo />
           </div>
     </div>
